@@ -24,7 +24,17 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              {
+                "glob": "update-policy.json",
+                "input": "src",
+                "output": "/"
+              },
+              {
+                "glob": "app-version.json",
+                "input": "src",
+                "output": "/"
+              }
             ],
             "styles": [
               "src/styles.css"
@@ -33,6 +43,8 @@
           },
           "configurations": {
             "production": {
+              "serviceWorker": true,
+              "ngswConfigPath": "ngsw-config.json",
               "optimization": {
                 "fonts": {
                   "inline": false
