@@ -591,7 +591,7 @@ export class MySongs2Component implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private openSongPlayer(song: Song, resumePositionSeconds?: number): void {
-    this.recordSongPlay(song);
+    // this.recordSongPlay(song); Remove this line to prevent double counting of play count when opening the player
     const currentIndex = this.filteredSongs.findIndex(item => item.id === song.id);
     this.dialog.open(VideoPlayerDialogComponent, {
       data: {
@@ -614,6 +614,8 @@ export class MySongs2Component implements OnInit, AfterViewInit, OnDestroy {
 
   private recordSongPlay(song: Song): void {
     const playCount = (song.playCount ?? 0) + 1;
+    // //ghi log giá trị playCount mới cập nhật vào console để kiểm tra
+    // console.log(`Updating play count for song ID ${song.title}: ${playCount}`);
     this.songSortingService.updatePlayCount(song.id, playCount);
     song.playCount = playCount;
 
