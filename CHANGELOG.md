@@ -10,3 +10,14 @@
 
 ### Fixed
 - playCount is counted one
+
+## [0.1.1] - 2026-12-02
+
+### Added
+- ...
+
+### Changed
+- playCount is the 1st priority
+
+### Fixed
+- ...

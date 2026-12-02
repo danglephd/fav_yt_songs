@@ -13,8 +13,8 @@ export interface SortCriteria {
 @Injectable({ providedIn: 'root' })
 export class SongSortingService {
   private sortCriteria: SortCriteria[] = [
-    { field: 'createdAt', direction: 'desc', priority: 1 },
-    { field: 'playCount', direction: 'asc', priority: 0 }
+    { field: 'createdAt', direction: 'desc', priority: 0 },
+    { field: 'playCount', direction: 'asc', priority: 1 }
   ];
   private songs: Song[] = [];
 
